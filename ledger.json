@@ -4,6 +4,16 @@
     "pw": "2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731",
     "updated": "2026-12-12T00:00:00Z"
   },
-  "games": [],
+  "games": [
+    {
+      "id": "probe",
+      "date": "2026-12-12",
+      "label": "接口自检",
+      "scores": {
+        "crh": 100,
+        "whh": -100
+      }
+    }
+  ],
   "settles": []
 }
