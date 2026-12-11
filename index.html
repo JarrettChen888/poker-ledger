@@ -125,7 +125,7 @@ nav button.on{color:var(--gold)}
       <h1>赌神记账本</h1>
       <div class="sub" id="sub">六人局 · 谁玩谁记账</div>
     </div>
-    <button class="lockbtn" id="lockbtn">🔒 只读</button>
+    <div style="display:flex;gap:8px"><button class="lockbtn" id="gear" style="display:none">⚙</button><button class="lockbtn" id="lockbtn">🔒 只读</button></div>
   </div>
   <div id="view"></div>
   <div class="foot" id="foot">数据存在 GitHub 上，所有人看到同一份账</div>
@@ -202,7 +202,7 @@ function transfers(bal){
 }
 
 async function publish(){
-  if(!token){toast('还没设发布密钥，见「数据」页');return false}
+  if(!token){toast('还没设发布密钥，见右上角 ⚙');return false}
   state.meta.updated=new Date().toISOString();
   const content=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(state,null,2))));
   const H={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
@@ -226,18 +226,19 @@ function render(){
   renderNav();
   const v=$('#view');
   if(!unlocked && tab==='record') tab='rank';
+  if(tab==='data') tab='rank';
   if(tab==='record')v.innerHTML=viewRecord();
   else if(tab==='rank')v.innerHTML=viewRank();
   else if(tab==='hist')v.innerHTML=viewHist();
-  else if(tab==='settle')v.innerHTML=viewSettle();
-  else v.innerHTML=viewData();
+  else v.innerHTML=viewSettle();
   bind();
   $('#lockbtn').className='lockbtn'+(unlocked?' on':'');
   $('#lockbtn').textContent=unlocked?'🔓 已解锁':'🔒 只读';
+  $('#gear').style.display=unlocked?'inline-block':'none';
   $('#sub').textContent=`六人局 · ${state.games.length? '最新 '+state.games.length+' 局':'还没有记录'}`;
 }
 function renderNav(){
-  const items=[['record','✎','记一局'],['rank','🏆','排行榜'],['hist','☰','历史'],['settle','⇄','结算'],['data','⚙','数据']];
+  const items=[['record','✎','记一局'],['rank','🏆','排行榜'],['hist','☰','历史'],['settle','⇄','结算']];
   $('#nav').innerHTML=items.filter(([k])=>k!=='record'||unlocked)
     .map(([k,i,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}"><span class="ic">${i}</span>${l}</button>`).join('');
 }
@@ -304,20 +305,44 @@ function viewSettle(){
     ${tr.length&&!unlocked?`<div class="notice">🔒 只读模式，结清需要先解锁</div>`:''}</div>`;
 }
 
-function viewData(){
-  return `<div class="card"><h2>发布密钥<span class="hint">解锁后才有</span></h2>
-    <div class="notice">📌 账本存在 GitHub 上，所有人看到同一份。要改账，需要一次性的「发布密钥」（GitHub Token）：
-    <a href="https://github.com/settings/tokens/new?scopes=repo&description=ledger" target="_blank" rel="noopener" style="color:#f6d79a">点这里生成</a>，勾 <b>repo</b>，复制粘贴到下面。</div>
-    <input id="tokenIn" type="password" placeholder="${token?'已设置（重新填可替换）':'粘贴 Token'}"
-      style="width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:11px;font-size:14px">
-    <div class="actions"><button class="btn ghost" id="saveToken">保存密钥</button>
-      <button class="btn ghost" id="testToken">测试连接</button></div></div>
-  <div class="card"><h2>修改密码</h2>
-    <input id="newPw" type="password" placeholder="新密码（至少 4 位）" style="width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:11px;font-size:14px">
-    <div class="actions"><button class="btn ghost" id="setPw">保存新密码</button></div></div>
-  <div class="card"><h2>备份</h2><div class="filerow">
-    <button class="btn ghost" id="exp">导出 JSON</button>
-    <button class="btn ghost" id="copyLink">复制只读链接</button></div></div>`;
+function openSettings(){
+  const m=$('#modal'),d=$('#dlg');
+  d.style.maxWidth='420px';
+  d.innerHTML=`<h3>⚙ 设置</h3>
+    <p>发布密钥只存在这台设备，用来把账本写回 GitHub。终端跑 <code style="color:#f6d79a">gh auth token</code> 复制，或
+    <a href="https://github.com/settings/tokens/new?scopes=repo&description=ledger" target="_blank" rel="noopener" style="color:#f6d79a">生成一个</a>勾 repo。</p>
+    <input id="tokenIn" type="password" placeholder="${token?'已设置，重新填可替换':'粘贴发布密钥'}" style="width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#fff;padding:12px;font-size:14px">
+    <div class="acts"><button class="btn ghost" id="saveToken">保存密钥</button><button class="btn ghost" id="testToken">测试</button></div>
+    <p style="margin-top:16px">修改管理密码</p>
+    <input id="newPw" type="password" placeholder="新密码（至少 4 位）" style="width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#fff;padding:12px;font-size:14px">
+    <div class="acts"><button class="btn ghost" id="setPw">保存新密码</button></div>
+    <div class="acts"><button class="btn ghost" id="exp">导出 JSON</button><button class="btn ghost" id="copyLink">复制链接</button></div>
+    <div class="acts"><button class="btn primary" id="closeSet" style="margin:0">关闭</button></div>`;
+  m.classList.add('show');
+  $('#closeSet').onclick=()=>m.classList.remove('show');
+  $('#saveToken').onclick=async()=>{
+    const v=$('#tokenIn').value.trim(); if(!v){toast('先粘贴密钥');return}
+    token=v; localStorage.setItem('ledger-token',v);
+    const ok=await publish(); toast(ok?'密钥可用，已连通':'密钥无效或没权限');
+  };
+  $('#testToken').onclick=async()=>{
+    if(!token){toast('还没设密钥');return}
+    const r=await fetch(`https://api.github.com/repos/${REPO}`,{headers:{Authorization:'Bearer '+token}});
+    toast(r.ok?'连接正常':'失败 '+r.status);
+  };
+  $('#setPw').onclick=async()=>{
+    const v=$('#newPw').value; if(v.length<4){toast('至少 4 位');return}
+    state.meta.pw=await sha256(v);
+    const ok=await publish(); toast(ok?'密码已更新':'改在本机了，没发布');
+  };
+  $('#exp').onclick=()=>{
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='赌神记账本-'+today()+'.json';a.click();
+    URL.revokeObjectURL(a.href);toast('已导出');
+  };
+  $('#copyLink').onclick=()=>{
+    navigator.clipboard?.writeText(location.origin+location.pathname).then(()=>toast('链接已复制'),()=>toast(location.href));
+  };
 }
 
 /* ---------- 事件 ---------- */
@@ -365,38 +390,12 @@ function bind(){
     state.settles.push({id:'s'+Date.now(),date:today(),adj});
     await publish();render();
   };
-  const st=$('#saveToken');if(st)st.onclick=async()=>{
-    const v=$('#tokenIn').value.trim();
-    if(!v){toast('先粘贴 Token');return}
-    token=v;localStorage.setItem('ledger-token',v);
-    const ok=await publish();
-    toast(ok?'密钥可用，已连通':'密钥无效或没有权限');
-  };
-  const tt=$('#testToken');if(tt)tt.onclick=async()=>{
-    if(!token){toast('还没设密钥');return}
-    const r=await fetch(`https://api.github.com/repos/${REPO}`,{headers:{Authorization:'Bearer '+token}});
-    toast(r.ok?'连接正常':'失败 '+r.status);
-  };
-  const sp=$('#setPw');if(sp)sp.onclick=async()=>{
-    const v=$('#newPw').value;
-    if(v.length<4){toast('至少 4 位');return}
-    state.meta.pw=await sha256(v);
-    const ok=await publish();
-    toast(ok?'密码已更新':'密码改在本机了，但没发布');
-  };
-  const ex=$('#exp');if(ex)ex.onclick=()=>{
-    const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='赌神记账本-'+today()+'.json';a.click();
-    URL.revokeObjectURL(a.href);toast('已导出');
-  };
-  const cl=$('#copyLink');if(cl)cl.onclick=()=>{
-    navigator.clipboard?.writeText(location.origin+location.pathname).then(()=>toast('只读链接已复制'),()=>toast(location.href));
-  };
 }
 
 /* 解锁 */
 function askPassword(){
   const m=$('#modal'),d=$('#dlg');
+  d.style.maxWidth='360px';
   d.innerHTML=`<h3>🔐 管理密码</h3><p>输入密码后可以记账、结清、改密码。只读浏览不需要密码。</p>
     <input id="pwIn" type="password" placeholder="密码" autocomplete="current-password">
     <div class="err" id="pwErr"></div>
@@ -414,6 +413,7 @@ function askPassword(){
   $('#pwOk').onclick=submit;
   $('#pwIn').onkeydown=e=>{if(e.key==='Enter')submit()};
 }
+$('#gear').onclick=openSettings;
 $('#lockbtn').onclick=()=>{
   if(unlocked){unlocked=false;sessionStorage.removeItem('ledger-unlocked');tab='rank';render();toast('已回到只读')}
   else askPassword();
