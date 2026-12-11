@@ -5,14 +5,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="赌神记账本">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b241c'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23e8b45a'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
 <title>赌神记账本 · 六人局</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b241c'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23e8b45a'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --gold:#e8b45a;--gold2:#f6d79a;--mint:#6fe3bb;--red:#f08a8a;--ink:#f2ecdd;--muted:#93a29a;
-  --panel:rgba(17,42,33,.78);--line:rgba(232,180,90,.16);--bg:#06130f;
-}
+:root{--gold:#e8b45a;--gold2:#f6d79a;--mint:#6fe3bb;--red:#f08a8a;--ink:#f2ecdd;--muted:#93a29a;
+  --panel:rgba(17,42,33,.78);--line:rgba(232,180,90,.16);--bg:#06130f}
 html,body{margin:0;height:100%}
 body{color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
   background:radial-gradient(900px 520px at 50% -12%,#164534 0%,#0b241c 44%,#06130f 80%,#040c09 100%) #06130f;
@@ -21,31 +19,29 @@ body{color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang 
 h1{font-size:26px;margin:0;letter-spacing:.06em;background:linear-gradient(180deg,#fff6e3,var(--gold) 65%,#b9802c);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);font-size:12.5px;margin-top:4px;letter-spacing:.05em}
-.top{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:18px}
-.top .suit{font-size:34px;color:var(--gold);opacity:.85;line-height:1}
-
+.top{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;margin-bottom:14px}
+.lockbtn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfc7b3;border-radius:999px;
+  padding:7px 14px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lockbtn.on{color:#1a1206;background:linear-gradient(180deg,#f6d79a,#d9a244);border-color:var(--gold);font-weight:600}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px;
   box-shadow:0 26px 50px -44px #000}
 .card h2{font-size:13px;letter-spacing:.14em;color:#cfc7b3;margin:0 0 14px;font-weight:600;text-transform:uppercase;
   display:flex;align-items:center;gap:8px}
 .card h2 .hint{color:#6f7d75;letter-spacing:0;text-transform:none;font-weight:400;font-size:11.5px;margin-left:auto}
-
-/* 选手选择 */
+.notice{background:rgba(232,180,90,.08);border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+  font-size:12.5px;color:#cfc7b3;margin-bottom:14px;display:flex;gap:9px;align-items:flex-start;line-height:1.6}
+.notice b{color:var(--gold2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);
   border-radius:999px;padding:7px 13px 7px 9px;cursor:pointer;font-size:13.5px;color:#cfc7b3;transition:.15s;user-select:none}
 .chip .av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;font-size:11px}
 .chip.on{border-color:var(--c);color:#fff;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px var(--c) inset}
-.chip.on .av{background:rgba(0,0,0,.25)}
 .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
 .chip.on .dot{opacity:1}
-
-/* 记分 */
 .rows{display:grid;gap:8px;margin-top:4px}
 .row{display:grid;grid-template-columns:1fr 108px;gap:10px;align-items:center;padding:7px 10px;border-radius:12px;
   border:1px solid transparent;transition:.15s}
-.row.off{opacity:.32}
-.row.on{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
+.row.off{opacity:.32}.row.on{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
 .row .nm{display:flex;align-items:center;gap:9px;font-size:14px}
 .row .nm .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid;font-size:12px}
 .row input{width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:9px;
@@ -57,21 +53,16 @@ h1{font-size:26px;margin:0;letter-spacing:.06em;background:linear-gradient(180de
 .stepper{display:flex;gap:4px;margin-top:4px;justify-content:flex-end}
 .stepper button{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#cfc7b3;
   border-radius:7px;font-size:11px;padding:3px 0;cursor:pointer}
-.stepper button:active{background:rgba(255,255,255,.12)}
 .sum{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:11px 14px;border-radius:12px;
   background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--muted)}
 .sum b{font-size:19px;font-variant-numeric:tabular-nums}
-.sum.ok b{color:var(--mint)} .sum.bad b{color:var(--red)}
-
+.sum.ok b{color:var(--mint)}.sum.bad b{color:var(--red)}
 .btn{border:0;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:600;cursor:pointer;letter-spacing:.04em}
 .btn.primary{background:linear-gradient(180deg,#f6d79a,#d9a244);color:#231704;width:100%;margin-top:12px}
 .btn.primary:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.3)}
 .btn.ghost{background:rgba(255,255,255,.05);color:#cfc7b3;border:1px solid rgba(255,255,255,.12);font-weight:500}
 .btn.danger{background:rgba(240,138,138,.12);color:#f08a8a;border:1px solid rgba(240,138,138,.3);font-weight:500}
-.actions{display:flex;gap:10px;margin-top:12px}
-.actions .btn{flex:1}
-
-/* 排行榜 */
+.actions{display:flex;gap:10px;margin-top:12px}.actions .btn{flex:1}
 .rank{display:grid;gap:8px}
 .rk{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;
   background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
@@ -84,9 +75,7 @@ h1{font-size:26px;margin:0;letter-spacing:.06em;background:linear-gradient(180de
 .rk .who .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid;font-size:12px}
 .rk .v{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
 .rk .m{font-size:11.5px;color:var(--muted);text-align:right;min-width:76px}
-.pos{color:var(--mint)} .neg{color:var(--red)} .zero{color:#9aa89f}
-
-/* 历史 */
+.pos{color:var(--mint)}.neg{color:var(--red)}.zero{color:#9aa89f}
 .hist{display:flex;flex-direction:column;gap:10px}
 .g{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:11px 13px}
 .g .hd{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--muted)}
@@ -95,39 +84,39 @@ h1{font-size:26px;margin:0;letter-spacing:.06em;background:linear-gradient(180de
 .g .hd .x:hover{background:rgba(240,138,138,.12);color:#f08a8a}
 .g .ln{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .g .ln span{font-size:12.5px;padding:2px 9px;border-radius:7px;background:rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
-.g .ln span.p{color:var(--mint)} .g .ln span.n{color:var(--red)}
+.g .ln span.p{color:var(--mint)}.g .ln span.n{color:var(--red)}
 .empty{color:#6f7d75;font-size:13px;text-align:center;padding:18px 0}
-
-/* 结算 */
-.bal{margin-top:6px}
 .tr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(0,0,0,.2);
   border:1px solid rgba(255,255,255,.06);margin-bottom:8px;font-size:14px}
 .tr .arrow{color:var(--gold);font-size:15px}
 .tr .amt{margin-left:auto;font-size:17px;font-weight:600;color:var(--gold2);font-variant-numeric:tabular-nums}
 .tr .from,.tr .to{display:flex;align-items:center;gap:6px}
 .tr .av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid;font-size:11px}
-
-/* 数据 */
-.filerow{display:flex;gap:10px;flex-wrap:wrap}
-.filerow .btn{flex:1;min-width:120px}
+.filerow{display:flex;gap:10px;flex-wrap:wrap}.filerow .btn{flex:1;min-width:120px}
 .foot{color:#5f6d66;font-size:11.5px;text-align:center;margin-top:18px;line-height:1.8}
-
-/* 底部导航 */
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(10,26,21,.94);backdrop-filter:blur(14px);
   border-top:1px solid rgba(255,255,255,.07);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
 nav button{flex:1;background:none;border:0;color:#77867e;font-size:11px;display:flex;flex-direction:column;align-items:center;
   gap:3px;padding:6px 0;cursor:pointer;font-weight:500}
 nav button .ic{font-size:17px;line-height:1}
 nav button.on{color:var(--gold)}
-.banner{background:linear-gradient(180deg,rgba(232,180,90,.16),rgba(232,180,90,.05));border:1px solid rgba(232,180,90,.4);
-  border-radius:14px;padding:13px 15px;margin-bottom:14px;font-size:13.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.banner b{color:var(--gold2)}
-.banner .btn{padding:8px 14px;font-size:13px;flex:0 0 auto}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:rgba(20,44,34,.97);
   border:1px solid var(--line);color:#efe8d8;padding:10px 18px;border-radius:12px;font-size:13.5px;opacity:0;
-  pointer-events:none;transition:.25s;z-index:40;box-shadow:0 20px 40px -20px #000}
+  pointer-events:none;transition:.25s;z-index:60;box-shadow:0 20px 40px -20px #000;max-width:86vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(min-width:560px){ .rows{grid-template-columns:1fr 1fr} .row{grid-template-columns:1fr 96px} }
+.modal{position:fixed;inset:0;background:rgba(4,10,8,.72);backdrop-filter:blur(6px);z-index:50;display:none;
+  align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.dlg{background:#0e241c;border:1px solid var(--line);border-radius:18px;padding:22px;width:100%;max-width:360px;
+  box-shadow:0 40px 80px -40px #000}
+.dlg h3{margin:0 0 6px;font-size:17px}
+.dlg p{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.dlg input{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:10px;
+  color:#fff;padding:12px;font-size:16px;letter-spacing:.1em}
+.dlg input:focus{outline:none;border-color:var(--gold)}
+.dlg .acts{display:flex;gap:10px;margin-top:14px}.dlg .acts .btn{flex:1;padding:11px}
+.err{color:var(--red);font-size:12px;margin-top:8px;min-height:16px}
+@media(min-width:560px){.rows{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr 96px}}
 </style></head>
 <body>
 <div class="wrap">
@@ -136,320 +125,303 @@ nav button.on{color:var(--gold)}
       <h1>赌神记账本</h1>
       <div class="sub" id="sub">六人局 · 谁玩谁记账</div>
     </div>
-    <div class="suit" id="suit">♠</div>
+    <button class="lockbtn" id="lockbtn">🔒 只读</button>
   </div>
-  <div id="banner"></div>
   <div id="view"></div>
-  <div class="foot">数据存在本机浏览器里（localStorage），换设备请用「数据」里的导出/导入</div>
+  <div class="foot" id="foot">数据存在 GitHub 上，所有人看到同一份账</div>
 </div>
 <nav id="nav"></nav>
 <div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="dlg" id="dlg"></div></div>
 <script>
-const PAYLOAD = {"players": [{"id": "crh", "name": "陈锐豪", "suit": "♠", "color": "#e8b45a", "me": true}, {"id": "whh", "name": "王浩涵", "suit": "♥", "color": "#6fe3bb", "me": false}, {"id": "wyx", "name": "王昱翔", "suit": "♠", "color": "#b8a6ff", "me": false}, {"id": "jmz", "name": "蒋明哲", "suit": "♣", "color": "#7fa6f5", "me": false}, {"id": "yzc", "name": "要志成", "suit": "♦", "color": "#f08a8a", "me": false}, {"id": "czt", "name": "陈兆堂", "suit": "♣", "color": "#9db0c0", "me": false}], "seed": [{"id": "seed-0", "date": "2026-09-21", "label": "单挑", "scores": {"wyx": -50, "crh": 50}}, {"id": "seed-1", "date": "2026-09-21", "label": "单挑", "scores": {"wyx": -50, "crh": 50}}, {"id": "seed-2", "date": "2026-09-22", "label": "单挑", "scores": {"yzc": -50, "crh": 50}}, {"id": "seed-3", "date": "2026-09-23", "label": "单挑", "scores": {"yzc": -50, "crh": 50}}, {"id": "seed-4", "date": "2026-09-23", "label": "单挑", "scores": {"wyx": -60, "crh": 60}}, {"id": "seed-5", "date": "2026-10-23", "label": "单挑", "scores": {"jmz": -29, "wyx": 29}}, {"id": "seed-6", "date": "2026-10-25", "label": "揭幕战", "scores": {"wyx": -30, "jmz": -7, "crh": 37}}, {"id": "seed-7", "date": "2026-11-22", "label": "四人局", "scores": {"wyx": -19, "whh": -50, "yzc": 21, "crh": 48}}, {"id": "seed-8", "date": "2026-11-23", "label": "单挑", "scores": {"jmz": -34, "crh": 34}}, {"id": "seed-9", "date": "2026-11-24", "label": "三人局", "scores": {"jmz": -50, "whh": -50, "wyx": -25, "crh": 125}}, {"id": "seed-10", "date": "2026-11-26", "label": "午后局", "scores": {"whh": -42, "wyx": 42}}, {"id": "seed-11", "date": "2026-11-26", "label": "傍晚局", "scores": {"czt": -8, "wyx": -1, "jmz": -6, "crh": 15}}, {"id": "seed-12", "date": "2026-11-26", "label": "六人混战", "scores": {"whh": 177, "wyx": 112, "crh": 120, "jmz": -167, "yzc": -257, "czt": 15}}, {"id": "seed-13", "date": "2026-11-29", "label": "单挑", "scores": {"wyx": -50, "yzc": 50}}, {"id": "seed-14", "date": "2026-11-29", "label": "单挑", "scores": {"jmz": -20, "yzc": 20}}, {"id": "seed-15", "date": "2026-11-30", "label": "单挑", "scores": {"jmz": -36, "whh": 36}}, {"id": "seed-16", "date": "2026-11-30", "label": "单挑", "scores": {"jmz": -50, "whh": 50}}, {"id": "seed-17", "date": "2026-11-30", "label": "周一第1场", "scores": {"yzc": -37, "crh": 63, "wyx": 74, "whh": -50, "jmz": -50}}, {"id": "seed-18", "date": "2026-11-30", "label": "周一第2场", "scores": {"yzc": 2, "crh": -50, "whh": 56, "wyx": -6, "jmz": -2}}, {"id": "seed-19", "date": "2026-11-30", "label": "周一第3场", "scores": {"yzc": -8, "crh": 25, "whh": -50, "wyx": 41, "jmz": -8}}, {"id": "seed-20", "date": "2026-11-30", "label": "周一第4场", "scores": {"yzc": -50, "crh": 67, "whh": -28, "jmz": 39, "wyx": -28}}, {"id": "seed-21", "date": "2026-11-30", "label": "加赛", "scores": {"jmz": -86, "whh": 86}}, {"id": "seed-22", "date": "2026-12-01", "label": "三人结算", "scores": {"czt": -50, "jmz": 11, "yzc": 15, "whh": 24}}, {"id": "seed-23", "date": "2026-12-01", "label": "四人结算", "scores": {"wyx": -24, "jmz": 7, "whh": 6, "crh": 11}}, {"id": "seed-24", "date": "2026-12-02", "label": "单挑", "scores": {"yzc": -50, "whh": 50}}, {"id": "seed-25", "date": "2026-12-02", "label": "周三第1场", "scores": {"yzc": 27, "wyx": -50, "crh": 37, "jmz": -14}}, {"id": "seed-26", "date": "2026-12-02", "label": "周三第2场", "scores": {"whh": -50, "jmz": 14, "yzc": 27, "crh": 12, "wyx": -3}}, {"id": "seed-27", "date": "2026-12-03", "label": "周四场", "scores": {"wyx": -28, "crh": -4, "whh": 4, "yzc": -50, "jmz": 78}}, {"id": "seed-28", "date": "2026-12-07", "label": "周一第1场", "scores": {"yzc": 50, "whh": -12, "jmz": -38}}, {"id": "seed-29", "date": "2026-12-07", "label": "周一第2场", "scores": {"yzc": 53, "whh": -17, "jmz": 14, "crh": -50}}, {"id": "seed-30", "date": "2026-12-07", "label": "周一第3场", "scores": {"yzc": -75, "whh": 115, "jmz": -10, "crh": 49, "czt": -79}}, {"id": "seed-31", "date": "2026-12-08", "label": "周二场", "scores": {"whh": -100, "jmz": 2, "crh": 98}}, {"id": "seed-32", "date": "2026-12-09", "label": "单挑", "scores": {"crh": -50, "wyx": 50}}, {"id": "seed-33", "date": "2026-12-09", "label": "周三场", "scores": {"whh": -50, "jmz": 2, "crh": 17, "yzc": 31}}, {"id": "seed-34", "date": "2026-12-10", "label": "周四第1场", "scores": {"whh": 10, "jmz": 53, "crh": -25, "yzc": 62, "czt": -100}}, {"id": "seed-35", "date": "2026-12-10", "label": "周四第2场", "scores": {"whh": 102, "jmz": 5, "crh": -6, "yzc": -100, "czt": -1}}, {"id": "seed-36", "date": "2026-12-10", "label": "周四第3场", "scores": {"whh": 112, "jmz": 13, "crh": -100, "yzc": 60, "czt": -85}}]};
-const P = PAYLOAD.players;
+const P = [
+  {id:'crh',name:'陈锐豪',suit:'♠',color:'#e8b45a',me:true},
+  {id:'whh',name:'王浩涵',suit:'♥',color:'#6fe3bb'},
+  {id:'wyx',name:'王昱翔',suit:'♠',color:'#b8a6ff'},
+  {id:'jmz',name:'蒋明哲',suit:'♣',color:'#7fa6f5'},
+  {id:'yzc',name:'要志成',suit:'♦',color:'#f08a8a'},
+  {id:'czt',name:'陈兆堂',suit:'♣',color:'#9db0c0'}
+];
 const PMAP = Object.fromEntries(P.map(p=>[p.id,p]));
-const KEY = 'poker-ledger-v1';
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt = n => (n>0?'+':'') + n;
-const cls = n => n>0?'pos':(n<0?'neg':'zero');
+const REPO='JarrettChen888/poker-ledger', FILE='ledger.json';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(n>0?'+':'')+n;
+const cls=n=>n>0?'pos':(n<0?'neg':'zero');
+const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
 
-let state = load();
-let tab = 'record';
-let draft = { date: today(), label:'', on: {}, val: {} };
-P.forEach(p=>{ draft.on[p.id]=true; draft.val[p.id]=0; });
+let state={v:2,meta:{pw:'2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731'},games:[],settles:[]};
+let unlocked = sessionStorage.getItem('ledger-unlocked')==='1';
+let token = localStorage.getItem('ledger-token')||'';
+let tab='rank';
+let draft={date:today(),label:'',on:{},val:{}};
+P.forEach(p=>{draft.on[p.id]=true;draft.val[p.id]=0});
 
-function today(){
-  const d=new Date(); const z=n=>String(n).padStart(2,'0');
-  return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
-}
-function load(){
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+
+async function sha256(s){
   try{
-    const raw = localStorage.getItem(KEY);
-    if(raw){ const s=JSON.parse(raw); if(s && Array.isArray(s.games)) return s; }
-  }catch(e){}
-  return { games: PAYLOAD.seed.map(g=>({...g, scores:{...g.scores}})), settles: [], v:1 };
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }catch(e){
+    let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return 'fb'+h.toString(16);
+  }
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ toast('保存失败：浏览器不允许本地存储'); } }
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+async function loadRemote(){
+  try{
+    const r=await fetch(FILE+'?t='+Date.now(),{cache:'no-store'});
+    if(r.ok){const d=await r.json();if(d&&Array.isArray(d.games))state=d;}
+  }catch(e){/* 离线时用内存态 */}
+}
 
-/* ---------- 计算 ---------- */
 function balance(){
-  const b = {}; P.forEach(p=>b[p.id]=0);
-  state.games.forEach(g=>{ for(const k in g.scores) if(k in b) b[k]+=g.scores[k]; });
-  (state.settles||[]).forEach(s=>{ for(const k in s.adj) if(k in b) b[k]+=s.adj[k]; });
+  const b={};P.forEach(p=>b[p.id]=0);
+  state.games.forEach(g=>{for(const k in g.scores)if(k in b)b[k]+=g.scores[k]});
+  (state.settles||[]).forEach(s=>{for(const k in s.adj)if(k in b)b[k]+=s.adj[k]});
   P.forEach(p=>b[p.id]=Math.round(b[p.id]*100)/100);
   return b;
 }
 function stats(){
-  const st = {}; P.forEach(p=>st[p.id]={total:0,games:0,wins:0,losses:0,best:null,worst:null});
-  state.games.forEach(g=>{
-    for(const k in g.scores){
-      const v=g.scores[k], s=st[k]; if(!s) continue;
-      s.total+=v; s.games++;
-      if(v>0)s.wins++; else if(v<0)s.losses++;
-      if(s.best===null||v>s.best.v) s.best={v,date:g.date};
-      if(s.worst===null||v<s.worst.v) s.worst={v,date:g.date};
-    }
-  });
-  P.forEach(p=>{ const s=st[p.id]; s.avg = s.games? s.total/s.games : 0; s.winrate = s.games? s.wins/s.games*100 : 0; });
+  const st={};P.forEach(p=>st[p.id]={total:0,games:0,wins:0,losses:0});
+  state.games.forEach(g=>{for(const k in g.scores){const v=g.scores[k],s=st[k];if(!s)continue;
+    s.total+=v;s.games++;if(v>0)s.wins++;else if(v<0)s.losses++;}});
+  P.forEach(p=>{const s=st[p.id];s.avg=s.games?s.total/s.games:0;s.winrate=s.games?s.wins/s.games*100:0});
   return st;
 }
 function transfers(bal){
-  const debt = P.filter(p=>bal[p.id]<0).map(p=>({id:p.id,v:-bal[p.id]})).sort((a,b)=>b.v-a.v);
-  const cred = P.filter(p=>bal[p.id]>0).map(p=>({id:p.id,v:bal[p.id]})).sort((a,b)=>b.v-a.v);
-  const out=[]; let i=0,j=0;
-  while(i<debt.length && j<cred.length){
+  const debt=P.filter(p=>bal[p.id]<0).map(p=>({id:p.id,v:-bal[p.id]})).sort((a,b)=>b.v-a.v);
+  const cred=P.filter(p=>bal[p.id]>0).map(p=>({id:p.id,v:bal[p.id]})).sort((a,b)=>b.v-a.v);
+  const out=[];let i=0,j=0;
+  while(i<debt.length&&j<cred.length){
     const m=Math.min(debt[i].v,cred[j].v);
-    if(m>0.005) out.push({from:debt[i].id,to:cred[j].id,amt:Math.round(m*100)/100});
-    debt[i].v-=m; cred[j].v-=m;
-    if(debt[i].v<0.005)i++; if(cred[j].v<0.005)j++;
+    if(m>0.005)out.push({from:debt[i].id,to:cred[j].id,amt:Math.round(m*100)/100});
+    debt[i].v-=m;cred[j].v-=m;
+    if(debt[i].v<0.005)i++;if(cred[j].v<0.005)j++;
   }
   return out;
 }
 
-/* ---------- 视图 ---------- */
+async function publish(){
+  if(!token){toast('还没设发布密钥，见「数据」页');return false}
+  state.meta.updated=new Date().toISOString();
+  const content=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(state,null,2))));
+  const H={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+  try{
+    let sha=null;
+    const g=await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`,{headers:H});
+    if(g.ok) sha=(await g.json()).sha;
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`,{
+      method:'PUT',headers:{...H,'Content-Type':'application/json'},
+      body:JSON.stringify({message:'更新账本 '+new Date().toLocaleString('zh-CN'),content,sha,branch:'main'})
+    });
+    if(!r.ok){const t=await r.text();toast('发布失败 '+r.status+'：'+(t.slice(0,60)));return false}
+    toast('已保存，所有人可见');
+    return true;
+  }catch(e){toast('发布失败：'+e.message);return false}
+}
+
+function avatar(p){return `<span class="av" style="color:${p.color};border-color:${p.color}">${p.suit}</span>`}
+
 function render(){
   renderNav();
-  const v = $('#view');
-  if(tab==='record') v.innerHTML = viewRecord();
-  else if(tab==='rank') v.innerHTML = viewRank();
-  else if(tab==='hist') v.innerHTML = viewHist();
-  else if(tab==='settle') v.innerHTML = viewSettle();
-  else v.innerHTML = viewData();
+  const v=$('#view');
+  if(!unlocked && tab==='record') tab='rank';
+  if(tab==='record')v.innerHTML=viewRecord();
+  else if(tab==='rank')v.innerHTML=viewRank();
+  else if(tab==='hist')v.innerHTML=viewHist();
+  else if(tab==='settle')v.innerHTML=viewSettle();
+  else v.innerHTML=viewData();
   bind();
+  $('#lockbtn').className='lockbtn'+(unlocked?' on':'');
+  $('#lockbtn').textContent=unlocked?'🔓 已解锁':'🔒 只读';
+  $('#sub').textContent=`六人局 · ${state.games.length? '最新 '+state.games.length+' 局':'还没有记录'}`;
 }
 function renderNav(){
   const items=[['record','✎','记一局'],['rank','🏆','排行榜'],['hist','☰','历史'],['settle','⇄','结算'],['data','⚙','数据']];
-  $('#nav').innerHTML = items.map(([k,i,l])=>
-    `<button class="${tab===k?'on':''}" data-tab="${k}"><span class="ic">${i}</span>${l}</button>`).join('');
-}
-
-function avatar(p, size){
-  return `<span class="av" style="color:${p.color};border-color:${p.color}">${p.suit}</span>`;
+  $('#nav').innerHTML=items.filter(([k])=>k!=='record'||unlocked)
+    .map(([k,i,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}"><span class="ic">${i}</span>${l}</button>`).join('');
 }
 
 function viewRecord(){
-  const sum = P.reduce((a,p)=>a + (draft.on[p.id] ? (+draft.val[p.id]||0) : 0), 0);
-  const count = P.filter(p=>draft.on[p.id]).length;
-  const rows = P.map(p=>{
-    const on = draft.on[p.id];
-    const v = +draft.val[p.id]||0;
-    const c = !on? '' : (v>0?'pos':(v<0?'neg':'zero'));
+  const sum=P.reduce((a,p)=>a+(draft.on[p.id]?(+draft.val[p.id]||0):0),0);
+  const count=P.filter(p=>draft.on[p.id]).length;
+  const rows=P.map(p=>{
+    const on=draft.on[p.id],v=+draft.val[p.id]||0;
+    const c=!on?'':(v>0?'pos':(v<0?'neg':'zero'));
     return `<div class="row ${on?'on':'off'} ${c}">
       <div class="nm">${avatar(p)}${esc(p.name)}${p.me?'<em style="font-style:normal;font-size:10px;color:#e8b45a;border:1px solid rgba(232,180,90,.25);border-radius:5px;padding:0 4px;margin-left:4px">我</em>':''}</div>
-      <div>
-        <input data-id="${p.id}" type="text" inputmode="numeric" value="${on? (v||'') : ''}" placeholder="0" ${on?'':'disabled'}>
-        <div class="stepper">
-          <button data-step="${p.id}" data-d="-10">−10</button>
-          <button data-step="${p.id}" data-d="-1">−1</button>
-          <button data-step="${p.id}" data-d="1">+1</button>
-          <button data-step="${p.id}" data-d="10">+10</button>
-        </div>
-      </div>
-    </div>`;
+      <div><input data-id="${p.id}" type="text" inputmode="numeric" value="${on?(v||''):''}" placeholder="0" ${on?'':'disabled'}>
+      <div class="stepper"><button data-step="${p.id}" data-d="-10">−10</button><button data-step="${p.id}" data-d="-1">−1</button><button data-step="${p.id}" data-d="1">+1</button><button data-step="${p.id}" data-d="10">+10</button></div></div></div>`;
   }).join('');
-
-  return `
-  <div class="card">
-    <h2>谁来了<span class="hint">不玩的点掉，不用改 0</span></h2>
-    <div class="chips">${P.map(p=>`<div class="chip ${draft.on[p.id]?'on':''}" data-toggle="${p.id}" style="--c:${p.color}">
-      ${avatar(p)}${esc(p.name)}<i class="dot" style="color:${p.color}"></i></div>`).join('')}</div>
-  </div>
-
-  <div class="card">
-    <h2>这一局的分数<span class="hint">赢填正、输填负</span></h2>
+  return `<div class="card"><h2>谁来了<span class="hint">不玩的点掉，不用改 0</span></h2>
+    <div class="chips">${P.map(p=>`<div class="chip ${draft.on[p.id]?'on':''}" data-toggle="${p.id}" style="--c:${p.color}">${avatar(p)}${esc(p.name)}<i class="dot" style="color:${p.color}"></i></div>`).join('')}</div></div>
+  <div class="card"><h2>这一局的分数<span class="hint">赢填正、输填负</span></h2>
     <div class="rows">${rows}</div>
     <div class="sum ${sum===0?'ok':'bad'}"><span>${count} 人参与 · 合计必须为 0</span><b>${fmt(sum)}</b></div>
-    <button class="btn primary" id="saveGame" ${(sum!==0||count<2)?'disabled':''}>保存这一局</button>
-  </div>
-
-  <div class="card">
-    <h2>日期与备注</h2>
-    <div style="display:flex;gap:10px">
-      <input id="dateIn" type="date" value="${draft.date}" style="flex:1;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:10px;font-size:14px">
-      <input id="labelIn" type="text" placeholder="备注（如 周一第1场）" value="${esc(draft.label)}" style="flex:1.3;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:10px;font-size:14px">
-    </div>
-  </div>`;
+    <button class="btn primary" id="saveGame" ${(sum!==0||count<2)?'disabled':''}>保存这一局</button></div>
+  <div class="card"><h2>日期与备注</h2><div style="display:flex;gap:10px">
+    <input id="dateIn" type="date" value="${draft.date}" style="flex:1;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:10px;font-size:14px">
+    <input id="labelIn" type="text" placeholder="备注（如 周一第1场）" value="${esc(draft.label)}" style="flex:1.3;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:10px;font-size:14px">
+  </div></div>`;
 }
 
 function viewRank(){
-  const st = stats(); const bal = balance();
-  const ranked = [...P].sort((a,b)=>st[b.id].total-st[a.id].total);
-  const rows = ranked.map((p,i)=>{
-    const s=st[p.id], g=i+1;
-    return `<div class="rk ${g<=3?'g'+g:''}">
-      <span class="no">${g}</span>
+  const st=stats(),bal=balance();
+  const ranked=[...P].sort((a,b)=>st[b.id].total-st[a.id].total);
+  const rows=ranked.map((p,i)=>{
+    const s=st[p.id],g=i+1;
+    return `<div class="rk ${g<=3?'g'+g:''}"><span class="no">${g}</span>
       <div class="who">${avatar(p)}${esc(p.name)}${p.me?'<em style="font-style:normal;font-size:10px;color:#e8b45a;border:1px solid rgba(232,180,90,.25);border-radius:5px;padding:0 4px">我</em>':''}</div>
       <div class="v ${cls(s.total)}">${fmt(Math.round(s.total*10)/10)}</div>
-      <div class="m">${s.games} 局 · 胜率 ${s.winrate.toFixed(0)}%<br><span class="${cls(Math.round(bal[p.id]))}">待结 ${fmt(Math.round(bal[p.id]*100)/100)}</span></div>
-    </div>`;
+      <div class="m">${s.games} 局 · 胜率 ${s.winrate.toFixed(0)}%<br><span class="${cls(Math.round(bal[p.id]))}">待结 ${fmt(Math.round(bal[p.id]*100)/100)}</span></div></div>`;
   }).join('');
-  return `<div class="card"><h2>积分榜<span class="hint">累计赢输 = 历史所有局</span></h2><div class="rank">${rows}</div></div>`;
+  const empty = state.games.length? '' : '<div class="empty">还没有记录，等第一局打完</div>';
+  return `<div class="card"><h2>积分榜<span class="hint">累计赢输</span></h2>${empty||`<div class="rank">${rows}</div>`}</div>`;
 }
 
 function viewHist(){
-  const games = [...state.games].sort((a,b)=> (b.date+b.id).localeCompare(a.date+a.id));
-  const list = games.map(g=>{
-    const parts = Object.entries(g.scores).map(([k,v])=>
-      `<span class="${v>0?'p':(v<0?'n':'')}">${esc(PMAP[k].name)} ${fmt(v)}</span>`).join('');
-    return `<div class="g">
-      <div class="hd"><b>${esc(g.date)}</b>${g.label?'· '+esc(g.label):''}<span style="opacity:.6">${Object.keys(g.scores).length} 人</span>
-        <span class="x" data-del="${g.id}">删除</span></div>
-      <div class="ln">${parts}</div>
-    </div>`;
+  const games=[...state.games].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+  const list=games.map(g=>{
+    const parts=Object.entries(g.scores).map(([k,v])=>`<span class="${v>0?'p':(v<0?'n':'')}">${esc(PMAP[k].name)} ${fmt(v)}</span>`).join('');
+    return `<div class="g"><div class="hd"><b>${esc(g.date)}</b>${g.label?'· '+esc(g.label):''}<span style="opacity:.6">${Object.keys(g.scores).length} 人</span>
+      ${unlocked?`<span class="x" data-del="${g.id}">删除</span>`:''}</div><div class="ln">${parts}</div></div>`;
   }).join('');
-  return `<div class="card"><h2>历史牌局<span class="hint">${state.games.length} 局</span></h2>
-    ${games.length? `<div class="hist">${list}</div>` : '<div class="empty">还没有记录</div>'}</div>`;
+  return `<div class="card"><h2>历史牌局<span class="hint">${state.games.length} 局</span></h2>${games.length?`<div class="hist">${list}</div>`:'<div class="empty">还没有记录</div>'}</div>`;
 }
 
 function viewSettle(){
-  const bal = balance(); const tr = transfers(bal);
-  const list = P.map(p=>{
-    const b=Math.round(bal[p.id]*100)/100;
+  const bal=balance(),tr=transfers(bal);
+  const list=P.map(p=>{const b=Math.round(bal[p.id]*100)/100;
     return `<div class="tr"><div class="from">${avatar(p)}${esc(p.name)}</div>
       <span class="amt ${cls(b)}" style="color:${b>0?'#6fe3bb':(b<0?'#f08a8a':'#9aa89f')}">${fmt(b)}</span>
-      <span style="color:#6f7d75;font-size:11.5px">${b>0?'应收':(b<0?'应付':'已平')}</span></div>`;
-  }).join('');
-  const trs = tr.length ? tr.map(t=>`<div class="tr"><div class="from">${avatar(PMAP[t.from])}${esc(PMAP[t.from].name)}</div>
+      <span style="color:#6f7d75;font-size:11.5px">${b>0?'应收':(b<0?'应付':'已平')}</span></div>`}).join('');
+  const trs=tr.length?tr.map(t=>`<div class="tr"><div class="from">${avatar(PMAP[t.from])}${esc(PMAP[t.from].name)}</div>
       <span class="arrow">→</span><div class="to">${avatar(PMAP[t.to])}${esc(PMAP[t.to].name)}</div>
-      <span class="amt">¥${t.amt}</span></div>`).join('')
-    : '<div class="empty">已经全平，不用转账 🎉</div>';
-  const settled = (state.settles||[]).length;
-  return `
-  <div class="card"><h2>当前余额<span class="hint">全部局减去已结清</span></h2><div class="bal">${list}</div></div>
+      <span class="amt">¥${t.amt}</span></div>`).join(''):'<div class="empty">已经全平，不用转账 🎉</div>';
+  return `<div class="card"><h2>当前余额<span class="hint">全部局减已结清</span></h2>${list}</div>
   <div class="card"><h2>这样转就平了<span class="hint">最少笔数</span></h2>${trs}
-    ${tr.length? `<button class="btn primary" id="settleNow">记一次结清</button>`:''}
-  </div>
-  <div class="card"><h2>说明</h2><div style="color:#8d9a91;font-size:12.5px;line-height:1.9">
-    点「记一次结清」会把当前余额归零，并保留一条结清记录；之后新开的局从 0 重新累计。<br>
-    已结清 ${settled} 次。</div></div>`;
+    ${tr.length&&unlocked?`<button class="btn primary" id="settleNow">记一次结清</button>`:''}
+    ${tr.length&&!unlocked?`<div class="notice">🔒 只读模式，结清需要先解锁</div>`:''}</div>`;
 }
 
 function viewData(){
-  return `
-  <div class="card"><h2>数据<span class="hint">存在这台设备的浏览器里</span></h2>
-    <div class="filerow">
-      <button class="btn ghost" id="exp">导出备份</button>
-      <button class="btn ghost" id="share">生成分享链接</button>
-      <label class="btn ghost" style="text-align:center;line-height:1.6">导入备份<input id="imp" type="file" accept="application/json" hidden></label>
-    </div>
-    <div class="filerow" style="margin-top:10px">
-      <button class="btn ghost" id="reseed">恢复初始 37 局</button>
-      <button class="btn danger" id="wipe">清空全部</button>
-    </div>
-  </div>
-  <div class="card"><h2>规则</h2><div style="color:#8d9a91;font-size:12.5px;line-height:1.9">
-    ・每局只有参与的人填分数，赢正输负，合计必须是 0<br>
-    ・不参与的人不用填 0，点掉名字即可<br>
-    ・余额 = 所有局累计 − 已结清；结清不会删历史<br>
-    ・换手机/换浏览器：先导出备份，再在新设备导入
-  </div></div>`;
+  return `<div class="card"><h2>发布密钥<span class="hint">解锁后才有</span></h2>
+    <div class="notice">📌 账本存在 GitHub 上，所有人看到同一份。要改账，需要一次性的「发布密钥」（GitHub Token）：
+    <a href="https://github.com/settings/tokens/new?scopes=repo&description=ledger" target="_blank" rel="noopener" style="color:#f6d79a">点这里生成</a>，勾 <b>repo</b>，复制粘贴到下面。</div>
+    <input id="tokenIn" type="password" placeholder="${token?'已设置（重新填可替换）':'粘贴 Token'}"
+      style="width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:11px;font-size:14px">
+    <div class="actions"><button class="btn ghost" id="saveToken">保存密钥</button>
+      <button class="btn ghost" id="testToken">测试连接</button></div></div>
+  <div class="card"><h2>修改密码</h2>
+    <input id="newPw" type="password" placeholder="新密码（至少 4 位）" style="width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:11px;font-size:14px">
+    <div class="actions"><button class="btn ghost" id="setPw">保存新密码</button></div></div>
+  <div class="card"><h2>备份</h2><div class="filerow">
+    <button class="btn ghost" id="exp">导出 JSON</button>
+    <button class="btn ghost" id="copyLink">复制只读链接</button></div></div>`;
 }
 
 /* ---------- 事件 ---------- */
 function bind(){
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; render(); window.scrollTo(0,0); });
-  document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.toggle; draft.on[id]=!draft.on[id];
-    if(!draft.on[id]) draft.val[id]=0;
-    render();
-  });
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();window.scrollTo(0,0)});
+  document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const id=b.dataset.toggle;draft.on[id]=!draft.on[id];if(!draft.on[id])draft.val[id]=0;render()});
   document.querySelectorAll('input[data-id]').forEach(inp=>{
     inp.oninput=()=>{
       let v=inp.value.replace(/[^\d+\-]/g,'');
-      if(v===''||v==='-'||v==='+'){ draft.val[inp.dataset.id]=v; }
-      else { draft.val[inp.dataset.id]=parseInt(v,10)||0; }
-      const p=PMAP[inp.dataset.id], cur=+draft.val[p.id]||0;
-      const row=inp.closest('.row'); row.classList.remove('pos','neg','zero');
-      row.classList.add(cur>0?'pos':(cur<0?'neg':'zero'));
+      draft.val[inp.dataset.id]=(v===''||v==='-'||v==='+')?v:(parseInt(v,10)||0);
+      const row=inp.closest('.row'),cur=+draft.val[inp.dataset.id]||0;
+      row.classList.remove('pos','neg','zero');row.classList.add(cur>0?'pos':(cur<0?'neg':'zero'));
       const sum=P.reduce((a,x)=>a+(draft.on[x.id]?(+draft.val[x.id]||0):0),0);
-      const box=document.querySelector('.sum'); const cnt=P.filter(x=>draft.on[x.id]).length;
-      box.className='sum '+(sum===0?'ok':'bad');
+      const cnt=P.filter(x=>draft.on[x.id]).length;
+      const box=document.querySelector('.sum');box.className='sum '+(sum===0?'ok':'bad');
       box.innerHTML=`<span>${cnt} 人参与 · 合计必须为 0</span><b>${fmt(sum)}</b>`;
-      $('#saveGame').disabled = !(sum===0 && cnt>=2);
+      $('#saveGame').disabled=!(sum===0&&cnt>=2);
     };
   });
-  document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.step, d=+b.dataset.d;
-    draft.val[id]=(+draft.val[id]||0)+d;
-    render();
-  });
-  const di=$('#dateIn'); if(di) di.onchange=()=>{ draft.date=di.value; };
-  const li=$('#labelIn'); if(li) li.oninput=()=>{ draft.label=li.value; };
-  const sg=$('#saveGame'); if(sg) sg.onclick=()=>{
-    const scores={};
-    P.forEach(p=>{ if(draft.on[p.id]){ const v=+draft.val[p.id]||0; if(v!==0) scores[p.id]=v; } });
+  document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const id=b.dataset.step;draft.val[id]=(+draft.val[id]||0)+(+b.dataset.d);render()});
+  const di=$('#dateIn');if(di)di.onchange=()=>{draft.date=di.value};
+  const li=$('#labelIn');if(li)li.oninput=()=>{draft.label=li.value};
+  const sg=$('#saveGame');if(sg)sg.onclick=async()=>{
+    const scores={};P.forEach(p=>{if(draft.on[p.id]){const v=+draft.val[p.id]||0;if(v!==0)scores[p.id]=v}});
     const sum=Object.values(scores).reduce((a,b)=>a+b,0);
-    if(sum!==0){ toast('合计不是 0'); return; }
-    if(Object.keys(scores).length<2){ toast('至少两个人'); return; }
-    state.games.push({ id:'g'+Date.now()+Math.random().toString(36).slice(2,6), date:draft.date, label:draft.label||'', scores });
-    save();
-    draft.label=''; P.forEach(p=>{draft.val[p.id]=0;});
-    toast('已保存');
+    if(sum!==0){toast('合计不是 0');return}
+    if(Object.keys(scores).length<2){toast('至少两个人');return}
+    state.games.push({id:'g'+Date.now()+Math.random().toString(36).slice(2,6),date:draft.date,label:draft.label||'',scores});
+    const ok=await publish();
+    draft.label='';P.forEach(p=>draft.val[p.id]=0);
+    if(!ok)toast('已记在本机，但没发出去');
     render();
   };
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
-    if(!confirm('删除这一局？')) return;
-    state.games = state.games.filter(g=>g.id!==b.dataset.del); save(); render();
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('删除这一局？'))return;
+    state.games=state.games.filter(g=>g.id!==b.dataset.del);
+    await publish();render();
   });
-  const sn=$('#settleNow'); if(sn) sn.onclick=()=>{
-    const bal=balance(); const adj={};
-    P.forEach(p=>{ const b=Math.round(bal[p.id]*100)/100; if(b!==0) adj[p.id]=-b; });
-    if(!Object.keys(adj).length){ toast('已经是平的'); return; }
-    if(!confirm('把当前余额记为已结清？')) return;
-    state.settles = state.settles||[];
-    state.settles.push({ id:'s'+Date.now(), date:today(), adj });
-    save(); toast('已结清'); tab='settle'; render();
+  const sn=$('#settleNow');if(sn)sn.onclick=async()=>{
+    const bal=balance(),adj={};
+    P.forEach(p=>{const b=Math.round(bal[p.id]*100)/100;if(b!==0)adj[p.id]=-b});
+    if(!Object.keys(adj).length){toast('已经是平的');return}
+    if(!confirm('把当前余额记为已结清？'))return;
+    state.settles=state.settles||[];
+    state.settles.push({id:'s'+Date.now(),date:today(),adj});
+    await publish();render();
   };
-  const sh=$('#share'); if(sh) sh.onclick=()=>{
-    const b64=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(state))));
-    const url=location.origin+location.pathname+'#d='+b64;
-    navigator.clipboard?.writeText(url).then(()=>toast('链接已复制，发给自己在别的设备打开')).catch(()=>{
-      prompt('复制这个链接到别的设备打开：', url);
-    });
+  const st=$('#saveToken');if(st)st.onclick=async()=>{
+    const v=$('#tokenIn').value.trim();
+    if(!v){toast('先粘贴 Token');return}
+    token=v;localStorage.setItem('ledger-token',v);
+    const ok=await publish();
+    toast(ok?'密钥可用，已连通':'密钥无效或没有权限');
   };
-  const ex=$('#exp'); if(ex) ex.onclick=()=>{
+  const tt=$('#testToken');if(tt)tt.onclick=async()=>{
+    if(!token){toast('还没设密钥');return}
+    const r=await fetch(`https://api.github.com/repos/${REPO}`,{headers:{Authorization:'Bearer '+token}});
+    toast(r.ok?'连接正常':'失败 '+r.status);
+  };
+  const sp=$('#setPw');if(sp)sp.onclick=async()=>{
+    const v=$('#newPw').value;
+    if(v.length<4){toast('至少 4 位');return}
+    state.meta.pw=await sha256(v);
+    const ok=await publish();
+    toast(ok?'密码已更新':'密码改在本机了，但没发布');
+  };
+  const ex=$('#exp');if(ex)ex.onclick=()=>{
     const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-    a.download='赌神记账本-'+today()+'.json'; a.click(); URL.revokeObjectURL(a.href);
-    toast('已导出');
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='赌神记账本-'+today()+'.json';a.click();
+    URL.revokeObjectURL(a.href);toast('已导出');
   };
-  const im=$('#imp'); if(im) im.onchange=()=>{
-    const f=im.files[0]; if(!f) return;
-    const r=new FileReader();
-    r.onload=()=>{ try{ const s=JSON.parse(r.result); if(!s.games) throw 0;
-      state=s; save(); toast('已导入'); render();
-    }catch(e){ toast('文件不对'); } };
-    r.readAsText(f);
-  };
-  const rs=$('#reseed'); if(rs) rs.onclick=()=>{
-    if(!confirm('恢复成初始 37 局？当前改动会丢')) return;
-    state={games:PAYLOAD.seed.map(g=>({...g,scores:{...g.scores}})),settles:[],v:1};
-    save(); toast('已恢复'); render();
-  };
-  const wp=$('#wipe'); if(wp) wp.onclick=()=>{
-    if(!confirm('清空全部数据？')) return;
-    state={games:[],settles:[],v:1}; save(); toast('已清空'); render();
+  const cl=$('#copyLink');if(cl)cl.onclick=()=>{
+    navigator.clipboard?.writeText(location.origin+location.pathname).then(()=>toast('只读链接已复制'),()=>toast(location.href));
   };
 }
-/* 从分享链接导入 */
-(function(){
-  const m = location.hash.match(/^#d=(.+)$/);
-  if(!m) return;
-  try{
-    const bin = atob(m[1]);
-    const json = decodeURIComponent(escape(bin));
-    const s = JSON.parse(json);
-    if(!s || !Array.isArray(s.games)) return;
-    const box = $('#banner');
-    box.innerHTML = `<div class="banner"><span>链接里带了一份账本：<b>${s.games.length} 局</b>，要导入到本机吗？</span>
-      <button class="btn primary" id="doImport">导入</button>
-      <button class="btn ghost" id="skipImport">忽略</button></div>`;
-    $('#doImport').onclick=()=>{ state=s; save(); history.replaceState(null,'',location.pathname); box.innerHTML=''; render(); tab='rank'; render(); toast('已导入'); };
-    $('#skipImport').onclick=()=>{ history.replaceState(null,'',location.pathname); box.innerHTML=''; };
-  }catch(e){}
+
+/* 解锁 */
+function askPassword(){
+  const m=$('#modal'),d=$('#dlg');
+  d.innerHTML=`<h3>🔐 管理密码</h3><p>输入密码后可以记账、结清、改密码。只读浏览不需要密码。</p>
+    <input id="pwIn" type="password" placeholder="密码" autocomplete="current-password">
+    <div class="err" id="pwErr"></div>
+    <div class="acts"><button class="btn ghost" id="pwCancel">取消</button><button class="btn primary" id="pwOk" style="margin:0">解锁</button></div>`;
+  m.classList.add('show');
+  setTimeout(()=>$('#pwIn').focus(),50);
+  const close=()=>m.classList.remove('show');
+  $('#pwCancel').onclick=close;
+  const submit=async()=>{
+    const v=$('#pwIn').value;
+    const h=await sha256(v);
+    if(h===state.meta.pw){unlocked=true;sessionStorage.setItem('ledger-unlocked','1');close();tab='record';render();toast('已解锁')}
+    else $('#pwErr').textContent='密码不对';
+  };
+  $('#pwOk').onclick=submit;
+  $('#pwIn').onkeydown=e=>{if(e.key==='Enter')submit()};
+}
+$('#lockbtn').onclick=()=>{
+  if(unlocked){unlocked=false;sessionStorage.removeItem('ledger-unlocked');tab='rank';render();toast('已回到只读')}
+  else askPassword();
+};
+
+(async()=>{
+  await loadRemote();
+  render();
 })();
-render();
 </script>
 </body></html>
